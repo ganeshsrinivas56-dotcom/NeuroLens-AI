@@ -50,3 +50,5 @@ desktop.ini
 
 # Coverage and test outputs
 coverage/
+# Local Netlify folder
+.netlify

@@ -8,5 +8,5 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
-  server: { proxy: { '/api': 'http://localhost:5000' } },
+  server: { proxy: { '/api': 'http://localhost:5000', '/ask': 'http://localhost:5000' } },
 })

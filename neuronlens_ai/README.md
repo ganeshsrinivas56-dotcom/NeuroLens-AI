@@ -45,3 +45,15 @@ This is a starter authentication implementation for local development and a smal
 - **Progress charts** (`src/components/Charts.jsx`): score trend, skill radar, level skyline, stars donut, training heatmap, 24-hour clock, calm bubbles. Use "Preview with sample data" on My Progress to see them filled in.
 - **Brain Relax sound mixer** (`src/audio/relaxAudio.js`, `src/components/RelaxPanel.jsx`): eight generated ambient layers, presets, master volume and a sleep timer. No audio files needed.
 - **UI/animation layer**: `src/ui-v3.css`.
+
+## Publishing on Netlify
+
+The production backend runs on Netlify, so no separate server or `.env` file is needed once deployed:
+
+- **API:** Netlify Functions in `netlify/functions/` serve the same routes the app already uses: `/api/auth/*` (register, login, me, logout, Google), `/ask` (AI Assistant, `{ "message": "..." }` → `{ "reply": "..." }`) and `/api/translate`.
+- **Accounts and sessions:** Netlify Database (managed Postgres). The schema is in `db/schema.ts`; migrations in `netlify/database/migrations/` are applied automatically on deploy. After changing the schema, run `npx drizzle-kit generate --name <change_name>`.
+- **AI:** Gemini requests go through Netlify AI Gateway, so no `GEMINI_API_KEY` is needed in production.
+- **Abuse protection:** login, sign-up and AI requests are rate limited, and the AI Assistant and Translator require a signed-in account.
+- **Google sign-in (optional):** set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as Netlify environment variables and register `https://<your-site>/api/auth/google/callback` as an authorized redirect URI in Google Cloud. Until then, the button shows "Google sign-in is not configured".
+
+To run the Netlify version locally, use `netlify dev` instead of `npm run server` + `npm run dev`. The Express server in `src/server/index.js` is kept for the original local workflow only and is not deployed.
