@@ -61,7 +61,7 @@ export default function Assistant({ messages, setMessages, userName }) {
     setMessages((p) => [...p, { id: `u${Date.now()}`, role: "user", text: msg }]);
     setText(""); setLoading(true);
     try {
-      const response = await fetch("/ask", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg }) });
+      const response = await fetch(`${import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg }) });
       const raw = await response.text();
       let parsed;
       try { parsed = JSON.parse(raw); } catch { throw new Error("Backend returned an invalid response."); }
